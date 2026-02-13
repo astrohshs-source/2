@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Love Journey ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#ffd1dc,#ffb6c1);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+color:red;
+overflow:hidden;
+}
+
+.card{
+background:rgba(255,255,255,0.3);
+padding:40px;
+border-radius:20px;
+max-width:550px;
+}
+
+h2{font-size:40px;}
+p{font-size:22px;}
+
+button{
+padding:14px 28px;
+margin:10px;
+border:none;
+border-radius:20px;
+font-size:20px;
+cursor:pointer;
+background:red;
+color:white;
+}
+
+.choco{font-size:45px;cursor:pointer;margin:10px;}
+
+.bigemoji{
+font-size:90px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+.heart{
+position:absolute;
+top:-20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="box">
+<h2>Propose Day 💍</h2>
+<p>
+You are my everything.<br>
+You are the best gift I could ever have.<br>
+I want to be with you my whole life.<br>
+Will you stay with me forever?
+</p>
+<button onclick="choco()">YES ❤️</button>
+</div>
+
+<script>
+
+/* falling hearts */
+function heart(){
+let h=document.createElement("div");
+h.innerHTML="💖";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+}
+setInterval(heart,300);
+
+/* Chocolate Day */
+function choco(){
+box.innerHTML="<h2>Chocolate Day 🍫</h2><p>Tap chocolates</p><div id='c'></div>";
+
+let msgs=[
+"You're sweeter than chocolate ❤️",
+"My day starts with your smile 😘",
+"I love the way you make me feel 💕",
+"You are my favorite addiction 😍",
+"I want to share every sweet moment with you 💖"
+];
+
+for(let i=0;i<5;i++){
+let s=document.createElement("span");
+s.innerHTML="🍫";
+s.className="choco";
+s.onclick=function(){alert(msgs[i]); this.remove(); check();};
+c.appendChild(s);
+}
+}
+
+function check(){
+if(document.querySelectorAll(".choco").length==0) teddy();
+}
+
+/* Teddy Day */
+function teddy(){
+box.innerHTML=
+"<h2>Teddy Day 🧸</h2>\
+<div class='bigemoji'>🧸</div>\
+<p>You are my cutest teddy. I want to hug you and always take care of you.</p>\
+<button onclick='promise()'>Next ❤️</button>";
+}
+
+/* Promise Day */
+function promise(){
+box.innerHTML=
+"<h2>Promise Day 🤝</h2>\
+<p>I promise to stay beside you, support you, care for you, and never disappoint you. I will always try to be the best person for you.</p>\
+<button onclick='hug()'>Next ❤️</button>";
+}
+
+/* Hug Day */
+function hug(){
+box.innerHTML=
+"<h2>Hug Day 🤗</h2>\
+<div class='bigemoji'>🫂</div>\
+<p>You are the warmth of my heart. I want you to feel my heartbeat forever.</p>\
+<button onclick='kiss()'>Next ❤️</button>";
+}
+
+/* Kiss Day */
+function kiss(){
+box.innerHTML=
+"<h2>Kiss Day 💋</h2>\
+<div class='bigemoji'>😘</div>\
+<p>A gentle forehead kiss, and a kiss full of love just for you.</p>\
+<h3>Forever Yours ❤️</h3>";
+}
+
+</script>
+
+</body>
+</html>
